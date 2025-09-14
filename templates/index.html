@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Media Recommendation Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6c63ff;
+            --secondary-color: #4a45b1;
+            --bg-color: #f5f7fa;
+            --text-color: #333;
+            --light-text: #777;
+            --chat-bg: #ffffff;
+            --user-bubble: #e3f2fd;
+            --bot-bubble: #f1f1f1;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .chat-container {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        
+        .message {
+            margin-bottom: 1rem;
+            max-width: 80%;
+            align-self: flex-start;
+        }
+        
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--user-bubble);
+            color: var(--text-color);
+        }
+        
+        .bot-message {
+            background-color: var(--bot-bubble);
+        }
+        
+        .message-content {
+            padding: 0.8rem 1.2rem;
+            border-radius: 1.2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            word-wrap: break-word;
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--light-text);
+            margin-top: 0.3rem;
+            text-align: right;
+        }
+        
+        .input-container {
+            padding: 1rem;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+        
+        #message-input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border: 1px solid #ddd;
+            border-radius: 2rem;
+            outline: none;
+            font-size: 1rem;
+        }
+        
+        #message-input:focus {
+            border-color: var(--primary-color);
+        }
+        
+        #mic-button {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 3rem;
+            height: 3rem;
+            margin-right: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        
+        #mic-button:hover {
+            background-color: #e91e63;
+        }
+        
+        #mic-button.recording {
+            background-color: #f44336;
+            animation: pulse 1.5s infinite;
+        }
+        
+        #send-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 3rem;
+            height: 3rem;
+            margin-left: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        
+        #send-button:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0 1.5rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .suggestion {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 1.5rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .suggestion:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @media (max-width: 600px) {
+            .message {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>AI Media Recommendation Assistant</h1>
+        <p class="subtitle">Chat with the R1 to get personalized movie and game recommendations</p>
+    </header>
+    
+    <div class="suggestions">
+        <div class="suggestion">I want you to recommend me an action movie</div>
+        <div class="suggestion">What do you think about action movies?</div>
+        <div class="suggestion">Recommend me a thriller movie</div>
+    </div>
+    
+    <div class="chat-container" id="chat-container">
+    </div>
+    
+    <div class="input-container">
+        <button id="mic-button" title="Hold to speak">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+        </button>
+        <input type="text" id="message-input" placeholder="Type a message or use voice command..." autocomplete="off">
+        <button id="send-button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatContainer = document.getElementById('chat-container');
+            const messageInput = document.getElementById('message-input');
+            const sendButton = document.getElementById('send-button');
+            const micButton = document.getElementById('mic-button');
+            const suggestions = document.querySelectorAll('.suggestion');
+            
+            // Load chat history
+            fetch('/history')
+                .then(response => response.json())
+                .then(history => {
+                    if (history.length > 0) {
+                        history.forEach(msg => addMessage(msg.sender, msg.message, msg.time));
+                    } else {
+                        // Initial bot greeting
+                        addMessage('bot', 'Hello! I can recommend movies and games based on your preferences. What are you interested in today?', new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}));
+                    }
+                });
+            
+            // Send message on button click
+            sendButton.addEventListener('click', sendMessage);
+            
+            // Send message on Enter key
+            messageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Add click handlers for suggestions
+            suggestions.forEach(suggestion => {
+                suggestion.addEventListener('click', function() {
+                    messageInput.value = this.textContent;
+                    messageInput.focus();
+                });
+            });
+            
+            // Voice command functionality
+            let mediaRecorder;
+            let audioChunks = [];
+            let isRecording = false;
+            
+            micButton.addEventListener('mousedown', startRecording);
+            micButton.addEventListener('mouseup', stopRecording);
+            micButton.addEventListener('touchstart', startRecording);
+            micButton.addEventListener('touchend', stopRecording);
+            
+            function startRecording(e) {
+                e.preventDefault();
+                if (isRecording) return;
+                
+                audioChunks = [];
+                isRecording = true;
+                micButton.classList.add('recording');
+                
+                navigator.mediaDevices.getUserMedia({ audio: true })
+                    .then(stream => {
+                        mediaRecorder = new MediaRecorder(stream);
+                        mediaRecorder.ondataavailable = event => {
+                            audioChunks.push(event.data);
+                        };
+                        
+                        mediaRecorder.onstop = sendAudioToServer;
+                        mediaRecorder.start();
+                    })
+                    .catch(err => {
+                        console.error('Error accessing microphone:', err);
+                        isRecording = false;
+                        micButton.classList.remove('recording');
+                    });
+            }
+            
+            function stopRecording(e) {
+                e.preventDefault();
+                if (!isRecording) return;
+                
+                isRecording = false;
+                micButton.classList.remove('recording');
+                
+                if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                    mediaRecorder.stop();
+                    mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                }
+            }
+            
+            function sendAudioToServer() {
+                if (audioChunks.length === 0) return;
+                
+                const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                const formData = new FormData();
+                formData.append('audio', audioBlob, 'voice_command.wav');
+                
+                fetch('/process_voice', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.text) {
+                        messageInput.value = data.text;
+                    } else if (data.error) {
+                        console.error('Voice recognition error:', data.error);
+                        addMessage('bot', 'Sorry, I couldn\'t understand your voice command. Please try again or type your message.', new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error sending audio:', error);
+                });
+            }
+            
+            function sendMessage() {
+                const message = messageInput.value.trim();
+                if (message === '') return;
+                
+                // Add user message to chat
+                const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                addMessage('user', message, time);
+                messageInput.value = '';
+                
+                // Send to server and get response
+                fetch('/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({message: message}),
+                })
+                .then(response => response.json())
+                .then(data => {
+                    addMessage('bot', data.response, new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}));
+                    // Scroll to bottom
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                });
+            }
+            
+            function addMessage(sender, message, time) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}-message`;
+                
+                const contentDiv = document.createElement('div');
+                contentDiv.className = 'message-content';
+                contentDiv.textContent = message;
+                
+                const timeDiv = document.createElement('div');
+                timeDiv.className = 'message-time';
+                timeDiv.textContent = time;
+                
+                messageDiv.appendChild(contentDiv);
+                messageDiv.appendChild(timeDiv);
+                
+                chatContainer.appendChild(messageDiv);
+                
+                // Scroll to bottom
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+        });
+    </script>
+</body>
+</html>

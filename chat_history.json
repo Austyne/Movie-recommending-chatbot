@@ -1,0 +1,32 @@
+[
+    {
+        "sender": "user",
+        "message": "hello there",
+        "time": "01:11"
+    },
+    {
+        "sender": "bot",
+        "message": "\"Yay, hello there! \ud83d\ude0a I'm so stoked you're here to talk movies! \ud83c\udf7f What's on your mind? Are you in the mood for something action-packed \ud83e\udd2f, a rom-com to make you swoon \ud83d\udc98, or perhaps a thrilling mystery to keep you on the edge of your seat? \ud83e\uddd0 Let's chat, and I'll do my best to recommend some amazing films tailored just for you! \ud83d\ude42 Your movie preferences are a blank slate right now \ud83d\udcdd, so feel free to share your faves and dislikes, and we'll get this movie party started! \ud83c\udf89\" \n\nContext remains the same, as the user input \"hello there\" doesn't provide any new information to update the context. \n\n{\n  \"base_response\": \"Hello there! How can I help with movies today?\",\n  \"movie_data\": null,\n  \"user_preferences\": {\n    \"favorite_genres\": [],\n    \"disliked_genres\": []\n  }\n}",
+        "time": "01:11"
+    },
+    {
+        "sender": "user",
+        "message": "im trying to watch a movie with a fine lady next to me",
+        "time": "01:11"
+    },
+    {
+        "sender": "bot",
+        "message": "\ud83c\udf7f\ud83d\udc40 Ah, movie night with a special someone, eh? \ud83d\ude0a I've got just the thing for you! \ud83c\udf89 Here are some amazing movie recommendations that you might enjoy with your fine lady friend:\n\n1. **War of the Worlds (2025)** - Rating: 4.3/10 - Genres: science fiction, thriller \ud83d\ude80\nOverview: Imagine a world where a top analyst, Will Radford, starts questioning the government's secrets after an unknown entity attacks. It's a thrilling ride that'll keep you both on the edge of your seats! \ud83e\udd2f\n\n2. **Superman (2025)** - Rating: 7.568/10 - Genres: science fiction, adventure, action \ud83e\uddb8\u200d\u2642\ufe0f\nOverview: Who doesn't love a good superhero story? \ud83e\udd14 Superman's journey to reconcile his Kryptonian heritage with his human upbringing as Clark Kent is an epic one. You'll both be flying high with excitement! \ud83d\ude80\n\n3. **Mission: Impossible - The Final Reckoning (2025)** - Rating: 7.226/10 - Genres: action, adventure, thriller \ud83c\udfa5\nOverview",
+        "time": "01:11"
+    },
+    {
+        "sender": "user",
+        "message": "how about a lil rom-com",
+        "time": "01:12"
+    },
+    {
+        "sender": "bot",
+        "message": "\ud83c\udfac Ah, rom-coms are the best! \ud83d\ude0a I'm so down to help you find your next favorite feel-good movie! \ud83d\udc95 Since you mentioned you're in the mood for a lil' rom-com, I'd love to know more about what you like. Do you have a soft spot for classic rom-coms like When Harry Met Sally or The Proposal, or are you more into newer releases like To All the Boys I've Loved Before or Crazy Rich Asians? \ud83e\udd14 Let's get this movie party started! \ud83c\udf89\n\nContext remains the same, with the addition of the user's input to the user_preferences:\n```\n{\n  \"base_response\": \"I'm not sure about that, but I'd be happy to recommend some movies! What genres do you like?\",\n  \"movie_data\": null,\n  \"user_preferences\": {\n    \"favorite_genres\": [\"rom-com\"],\n    \"disliked_genres\": []\n  }\n}\n```\nNote: The favorite_genres list now includes \"rom-com\" based on the user's input. \ud83d\udcdd",
+        "time": "01:12"
+    }
+]
